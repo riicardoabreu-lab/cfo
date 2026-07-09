@@ -9,13 +9,52 @@ via GitHub Actions, integrando futuramente com a API do Voalle.
 CFO/
 ├── .github/
 │   └── workflows/
-│       └── atualizar-dashboard.yml   → workflow que roda a cada hora
+│       ├── atualizar-dashboard.yml     → integração futura com API Voalle
+│       └── gerar-relatorio.yml         → gera relatório ao subir CSV em csv-input/
 ├── scripts/
-│   └── buscar_dados.py               → busca dados na API do Voalle
+│   ├── buscar_dados.py                 → busca dados na API do Voalle
+│   └── gerar_relatorio_bairro.py       → gera o .xlsx de provedores por bairro
+├── csv-input/                          → você só coloca o CSV aqui
+├── relatorios/                         → .xlsx gerado automaticamente aparece aqui
 ├── data/
-│   └── dados.json                    → dados atualizados automaticamente
-└── index.html                        → dashboard (abre na raiz do GitHub Pages)
+│   └── dados.json                      → dados atualizados automaticamente
+├── index.html                          → tela de login (abre na raiz do GitHub Pages)
+└── dashboard.html                      → dashboard (só acessível após login)
 ```
+
+## Relatório automático de provedores por bairro
+
+1. Exporte o CSV do Map Marker (colunas: `Folder name`, `Latitude`,
+   `Longitude`, `Title`, etc — mesmo formato que você já usa).
+2. Suba o arquivo em **`csv-input/`** pelo GitHub (Add file → Upload
+   files), sem precisar mexer em mais nada.
+3. Em segundos, o GitHub Actions roda sozinho, lê o CSV, calcula
+   QTD. CAIXAS (contagem de linhas) e QTD. CLIENTES (soma da coluna
+   `Title`) por provedor, e salva um `.xlsx` estilizado em
+   **`relatorios/NOME-DO-BAIRRO.xlsx`** — já commitado
+   automaticamente no repositório.
+4. Para acompanhar o progresso, veja a aba **Actions** do
+   repositório — o job se chama "Gerar Relatório de Bairro".
+
+Convenção esperada no CSV: `Folder name` no padrão
+`MUNICIPIO/BAIRRO/CAIXAS/PROVEDOR[/TIPO]` (mesmo padrão usado nos
+relatórios manuais da Infolink).
+
+## Login
+
+O acesso é protegido por uma tela de usuário/senha em `index.html`.
+As credenciais estão definidas diretamente no código (constante
+`CREDENCIAIS`), e a senha padrão é `altere-esta-senha` — **troque
+antes de divulgar o link**.
+
+⚠️ **Importante:** essa proteção é apenas visual (roda no navegador
+do usuário). Qualquer pessoa com um pouco de conhecimento técnico
+consegue ver a senha no código-fonte da página ou acessar
+`dashboard.html`/`data/dados.json` diretamente. Não é uma proteção
+adequada para dados verdadeiramente sensíveis — serve apenas para
+afastar acesso casual de quem não tem o link/senha. Para proteção
+real, considere Cloudflare Access ou hospedagem com autenticação
+no servidor.
 
 ## Como colocar no ar
 
