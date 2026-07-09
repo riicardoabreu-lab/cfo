@@ -28,17 +28,20 @@ CFO/
    `Longitude`, `Title`, etc — mesmo formato que você já usa).
 2. Suba o arquivo em **`csv-input/`** pelo GitHub (Add file → Upload
    files), sem precisar mexer em mais nada.
-3. Em segundos, o GitHub Actions roda sozinho, lê o CSV, calcula
-   QTD. CAIXAS (contagem de linhas) e QTD. CLIENTES (soma da coluna
-   `Title`) por provedor, e salva um `.xlsx` estilizado em
-   **`relatorios/NOME-DO-BAIRRO.xlsx`** — já commitado
-   automaticamente no repositório.
+3. Em segundos, o GitHub Actions roda sozinho:
+   - lê o CSV, calcula QTD. CAIXAS e QTD. CLIENTES por provedor, e
+     salva um `.xlsx` estilizado em **`relatorios/NOME-DO-BAIRRO.xlsx`**;
+   - injeta o mesmo bairro no `dashboard.html` (na cidade correta,
+     recalculando os totais), então o gráfico e a tabela do painel já
+     aparecem atualizados sem edição manual;
+   - tudo é commitado automaticamente no repositório.
 4. Para acompanhar o progresso, veja a aba **Actions** do
    repositório — o job se chama "Gerar Relatório de Bairro".
 
 Convenção esperada no CSV: `Folder name` no padrão
 `MUNICIPIO/BAIRRO/CAIXAS/PROVEDOR[/TIPO]` (mesmo padrão usado nos
-relatórios manuais da Infolink).
+relatórios manuais da Infolink). Se o município ainda não existir no
+dashboard, ele é criado automaticamente.
 
 ## Login
 
